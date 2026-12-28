@@ -297,7 +297,7 @@ function Landing() {
 
 function TopBar() {
   return (
-    <div className="hidden bg-gradient-brand text-primary-foreground md:block">
+    <div className="hidden bg-black text-primary-foreground md:block">
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-6 py-2 text-xs">
         <div className="flex items-center gap-5">
           <span className="flex items-center gap-1.5">
@@ -321,7 +321,7 @@ function Header() {
     <header className="sticky top-0 z-40 border-b border-border/60 bg-background/80 backdrop-blur-lg">
       <div className="mx-auto grid max-w-7xl grid-cols-[minmax(0,1fr)_auto] items-center gap-4 px-6 py-4 md:flex md:justify-between">
         <a href="#home" className="flex min-w-0 items-center gap-3">
-          <div className="h-11 w-11 shrink-0 overflow-hidden rounded-2xl shadow-glow">
+          <div className="h-11 w-11 shrink-0 overflow-hidden rounded-2xl shadow-md">
             <img src={logo} alt="Happy Gadgets" className="h-full w-full object-cover" />
           </div>
           <div className="min-w-0">
@@ -362,7 +362,7 @@ function Header() {
 
 function Hero() {
   return (
-    <section id="home" className="relative overflow-hidden bg-gradient-soft">
+    <section id="home" className="relative overflow-hidden bg-neutral-50">
       <div
         aria-hidden
         className="pointer-events-none absolute -left-40 top-10 h-96 w-96 rounded-full bg-primary/20 blur-3xl"
@@ -378,7 +378,7 @@ function Hero() {
             Fresh arrivals every week
           </span>
           <h1 className="mt-5 font-display text-4xl font-bold leading-[1.05] md:text-6xl">
-            Gadgets that put a <span className="text-gradient-brand">smile</span> on every click.
+            Gadgets that put a <span className="text-black">smile</span> on every click.
           </h1>
           <p className="mt-5 max-w-lg text-base text-muted-foreground md:text-lg">
             From the newest smartphones to smart home essentials — shop curated tech at Happy Gadgets,
@@ -389,7 +389,7 @@ function Hero() {
               href={wa()}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full bg-[var(--whatsapp)] px-6 py-3 text-sm font-semibold text-[var(--whatsapp-foreground)] shadow-glow transition hover:brightness-110"
+              className="inline-flex items-center gap-2 rounded-full bg-[var(--whatsapp)] px-6 py-3 text-sm font-semibold text-[var(--whatsapp-foreground)] shadow-md transition hover:brightness-110"
             >
               <MessageCircle className="h-5 w-5" /> Chat on WhatsApp
             </a>
@@ -408,8 +408,8 @@ function Hero() {
         </div>
 
         <div className="relative">
-          <div className="absolute inset-0 -z-10 rounded-[2rem] bg-gradient-brand blur-2xl opacity-30" />
-          <div className="overflow-hidden rounded-[2rem] border border-border bg-card shadow-glow">
+          <div className="absolute inset-0 -z-10 rounded-[2rem] bg-black blur-2xl opacity-30" />
+          <div className="overflow-hidden rounded-[2rem] border border-border bg-card shadow-md">
             <img
               src={heroImg}
               alt="Latest smartphones, headphones and smartwatches from Happy Gadgets"
@@ -475,7 +475,7 @@ function Catalog() {
         {categories.map((c) => (
           <article
             key={c.title}
-            className="group relative flex flex-col overflow-hidden rounded-3xl border border-border bg-card shadow-card transition hover:-translate-y-1 hover:shadow-glow"
+            className="group relative flex flex-col overflow-hidden rounded-3xl border border-border bg-card shadow-card transition hover:-translate-y-1 hover:shadow-md"
           >
             <div className="relative aspect-[4/3] overflow-hidden bg-secondary">
               <img
@@ -489,7 +489,7 @@ function Catalog() {
               <span className="absolute left-4 top-4 rounded-full bg-background/90 px-3 py-1 text-xs font-semibold text-foreground backdrop-blur">
                 {c.tag}
               </span>
-              <div className="absolute right-4 top-4 grid h-10 w-10 place-items-center rounded-full bg-gradient-brand text-primary-foreground shadow-glow">
+              <div className="absolute right-4 top-4 grid h-10 w-10 place-items-center rounded-full bg-black text-primary-foreground shadow-md">
                 <c.icon className="h-5 w-5" />
               </div>
             </div>
@@ -533,7 +533,7 @@ function FeaturedProducts() {
               href={wa(p.name)}
               target="_blank"
               rel="noopener noreferrer"
-              className="group flex flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-card transition hover:-translate-y-1 hover:shadow-glow"
+              className="group flex flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-card transition hover:-translate-y-1 hover:shadow-md"
             >
               <div className="relative aspect-square overflow-hidden bg-background">
                 <img
@@ -545,7 +545,7 @@ function FeaturedProducts() {
                   className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
                 />
                 {p.badge && (
-                  <span className="absolute left-3 top-3 rounded-full bg-gradient-brand px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-primary-foreground shadow-glow">
+                  <span className="absolute left-3 top-3 rounded-full bg-black px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-primary-foreground shadow-md">
                     {p.badge}
                   </span>
                 )}
@@ -572,7 +572,7 @@ function ContactBanner() {
   return (
     <section id="contact" className="relative overflow-hidden">
       <div className="mx-auto max-w-7xl px-6 pb-20">
-        <div className="relative overflow-hidden rounded-3xl bg-gradient-hero p-8 text-primary-foreground shadow-glow md:p-14">
+        <div className="relative overflow-hidden rounded-3xl bg-neutral-900 p-8 text-primary-foreground shadow-md md:p-14">
           <div
             aria-hidden
             className="pointer-events-none absolute -right-20 -top-20 h-72 w-72 rounded-full bg-white/10 blur-3xl"
@@ -654,7 +654,7 @@ function Footer() {
       <div className="mx-auto grid max-w-7xl gap-8 px-6 py-12 md:grid-cols-3">
         <div>
           <div className="flex items-center gap-3">
-            <div className="h-10 w-10 overflow-hidden rounded-2xl shadow-glow">
+            <div className="h-10 w-10 overflow-hidden rounded-2xl shadow-md">
               <img src={logo} alt="Happy Gadgets" className="h-full w-full object-cover" />
             </div>
             <div>
