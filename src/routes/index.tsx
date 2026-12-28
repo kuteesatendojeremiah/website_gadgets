@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useState } from "react";
 import {
   Phone,
   MessageCircle,
@@ -486,6 +487,23 @@ function Catalog() {
   );
 }
 function FeaturedProducts() {
+  const [search, setSearch] = useState("");
+  const [activeCategory, setActiveCategory] = useState("All");
+
+  const filters = ["All", "iPhone", "Samsung", "Laptops", "Audio", "Accessories", "Wearables"];
+
+  const filteredProducts = featured.filter((p) => {
+    const matchesCategory = activeCategory === "All" || p.category === activeCategory;
+    const term = search.trim().toLowerCase();
+    const matchesSearch =
+      !term ||
+      p.name.toLowerCase().includes(term) ||
+      p.category.toLowerCase().includes(term) ||
+      p.desc.toLowerCase().includes(term);
+
+    return matchesCategory && matchesSearch;
+  });
+
   return (
     <section id="featured" className="bg-[#f4f3f0] py-20 md:py-28">
       <div className="mx-auto max-w-[1440px] px-6 md:px-12 lg:px-20">
@@ -493,34 +511,107 @@ function FeaturedProducts() {
           <div>
             <p className="text-[10px] font-bold uppercase tracking-[0.25em] text-neutral-400">A CLOSER LOOK</p>
             <h2 className="mt-4 font-display text-5xl font-bold tracking-[-0.05em] sm:text-6xl">The edit.</h2>
-            <p className="mt-4 max-w-md text-sm leading-7 text-neutral-500">A selection of gadgets worth getting excited about. Enquire with us for availability and pricing.</p>
+            <p className="mt-4 max-w-md text-sm leading-7 text-neutral-500">
+              A selection of gadgets worth getting excited about. Enquire with us for availability and pricing.
+            </p>
           </div>
           <a href={wa()} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-3 text-sm font-bold underline underline-offset-4">
             View with our team <ArrowRight className="h-4 w-4" />
           </a>
         </div>
-        <div className="mt-10 grid gap-x-5 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
-          {featured.map((p, i) => (
-            <a key={`${p.name}-${p.image}`} href={wa(p.name)} target="_blank" rel="noopener noreferrer" className="group block">
-              <div className="relative overflow-hidden bg-white">
-                <div className="aspect-square p-5 sm:p-7">
-                  <img src={p.image} alt={p.name} loading="lazy" className="h-full w-full object-contain transition duration-700 group-hover:scale-105" />
-                </div>
-                <span className="absolute left-4 top-4 text-[9px] font-bold uppercase tracking-[0.18em] text-neutral-500">0{i + 1}</span>
-                {p.badge && <span className="absolute bottom-4 left-4 bg-black px-3 py-1.5 text-[9px] font-bold uppercase tracking-wider text-white">{p.badge}</span>}
-                <span className="absolute bottom-4 right-4 grid h-10 w-10 place-items-center rounded-full bg-white text-black shadow-sm transition group-hover:bg-black group-hover:text-white">
-                  <ArrowRight className="h-4 w-4" />
-                </span>
-              </div>
-              <div className="border-b border-neutral-300 py-5">
-                <p className="text-[9px] font-bold uppercase tracking-[0.2em] text-neutral-400">{p.category}</p>
-                <h3 className="mt-2 font-display text-lg font-bold">{p.name}</h3>
-                <p className="mt-2 min-h-10 text-xs leading-5 text-neutral-500">{p.desc}</p>
-                <p className="mt-4 text-xs font-bold">Enquire for price ↗</p>
-              </div>
-            </a>
-          ))}
+
+        <div className="mt-10 space-y-6">
+          <div className="relative">
+            <input
+              type="search"
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              placeholder="Search gadgets, brands or products..."
+              aria-label="Search products"
+              className="w-full border border-neutral-300 bg-white px-5 py-4 text-sm outline-none transition placeholder:text-neutral-400 focus:border-black"
+            />
+            <span className="pointer-events-none absolute right-5 top-1/2 -translate-y-1/2 text-neutral-400">
+              <Smartphone className="h-5 w-5" />
+            </span>
+          </div>
+
+          <div className="flex flex-wrap gap-2">
+            {filters.map((category) => (
+              <button
+                key={category}
+                type="button"
+                onClick={() => setActiveCategory(category)}
+                className={`border px-4 py-2.5 text-[10px] font-bold uppercase tracking-wider transition ${
+                  activeCategory === category
+                    ? "border-black bg-black text-white"
+                    : "border-neutral-300 bg-transparent text-neutral-600 hover:border-black hover:text-black"
+                }`}
+              >
+                {category}
+              </button>
+            ))}
+          </div>
+
+          <div className="flex items-center justify-between border-b border-neutral-300 pb-3">
+            <p className="text-xs text-neutral-500">
+              Showing <span className="font-bold text-black">{filteredProducts.length}</span> of {featured.length} products
+            </p>
+            {(search || activeCategory !== "All") && (
+              <button
+                type="button"
+                onClick={() => {
+                  setSearch("");
+                  setActiveCategory("All");
+                }}
+                className="text-xs font-bold underline underline-offset-4"
+              >
+                Clear filters
+              </button>
+            )}
+          </div>
         </div>
+
+        {filteredProducts.length > 0 ? (
+          <div className="mt-8 grid gap-x-5 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+            {filteredProducts.map((p, i) => (
+              <a key={`${p.name}-${p.image}`} href={wa(p.name)} target="_blank" rel="noopener noreferrer" className="group block">
+                <div className="relative overflow-hidden bg-white">
+                  <div className="aspect-square p-5 sm:p-7">
+                    <img src={p.image} alt={p.name} loading="lazy" className="h-full w-full object-contain transition duration-700 group-hover:scale-105" />
+                  </div>
+                  <span className="absolute left-4 top-4 text-[9px] font-bold uppercase tracking-[0.18em] text-neutral-500">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  {p.badge && <span className="absolute bottom-4 left-4 bg-black px-3 py-1.5 text-[9px] font-bold uppercase tracking-wider text-white">{p.badge}</span>}
+                  <span className="absolute bottom-4 right-4 grid h-10 w-10 place-items-center rounded-full bg-white text-black shadow-sm transition group-hover:bg-black group-hover:text-white">
+                    <ArrowRight className="h-4 w-4" />
+                  </span>
+                </div>
+                <div className="border-b border-neutral-300 py-5">
+                  <p className="text-[9px] font-bold uppercase tracking-[0.2em] text-neutral-400">{p.category}</p>
+                  <h3 className="mt-2 font-display text-lg font-bold">{p.name}</h3>
+                  <p className="mt-2 min-h-10 text-xs leading-5 text-neutral-500">{p.desc}</p>
+                  <p className="mt-4 text-xs font-bold">Enquire for price →</p>
+                </div>
+              </a>
+            ))}
+          </div>
+        ) : (
+          <div className="py-20 text-center">
+            <h3 className="font-display text-2xl font-bold">No gadgets found.</h3>
+            <p className="mt-3 text-sm text-neutral-500">Try another search or select a different category.</p>
+            <button
+              type="button"
+              onClick={() => {
+                setSearch("");
+                setActiveCategory("All");
+              }}
+              className="mt-6 bg-black px-6 py-3 text-xs font-bold uppercase tracking-wider text-white"
+            >
+              View all products
+            </button>
+          </div>
+        )}
       </div>
     </section>
   );
