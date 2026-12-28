@@ -17,13 +17,20 @@ import {
   Heart,
 } from "lucide-react";
 import logo from "@/assets/logo.jpg";
-import heroImg from "@/assets/hero-gadgets.jpg";
+import heroImg from "@/assets/cat-audio.jpg";
+import iphone17ProMaxImg from "@/assets/hero-gadgets.jpg";
 import catSmartphones from "@/assets/cat-smartphones.jpg";
 import catAudio from "@/assets/cat-audio.jpg";
 import catSmartwatch from "@/assets/cat-smartwatch.jpg";
 import catAccessories from "@/assets/cat-accessories.jpg";
 import catLaptops from "@/assets/cat-laptops.jpg";
 import catBundles from "@/assets/cat-bundles.jpg";
+import brandTecno from "@/assets/brand-tecno.webp";
+import brandInfinix from "@/assets/brand-infinix.jpg";
+import brandXiaomi from "@/assets/brand-xiaomi.jpg";
+import brandHp from "@/assets/brand-hp.jpg";
+import brandAsus from "@/assets/brand-asus.webp";
+import brandJbl from "@/assets/brand-jbl.png";
 import pIphonePink from "@/assets/p-iphone-pro.jpg";
 import pIphoneWhite from "@/assets/p-iphone-standard.jpg";
 import pIphoneGreen from "@/assets/p-iphone-14-pro.jpg";
@@ -142,7 +149,7 @@ const featured: Featured[] = [
     name: "iPhone 17 Pro Max",
     category: "iPhone",
     desc: "Titanium design, pro camera system and all-day battery.",
-    image: heroImg,
+    image: iphone17ProMaxImg,
     badge: "Flagship",
   },
   {
@@ -290,6 +297,7 @@ function Landing() {
       <PromoStrip />
       <Perks />
       <Catalog />
+      <BrandDirectory />
       <FeaturedProducts />
       <ContactBanner />
       <Footer />
@@ -486,6 +494,76 @@ function Catalog() {
     </section>
   );
 }
+
+function BrandDirectory() {
+  const brands = [
+    { name: "Apple", note: "iPhone, MacBook & more", image: pIphoneLightGreen },
+    { name: "Samsung", note: "Galaxy phones & devices", image: pGalaxySUltra },
+    { name: "TECNO", note: "Camon, Spark & Phantom", image: brandTecno },
+    { name: "Infinix", note: "NOTE, HOT & ZERO", image: brandInfinix },
+    { name: "Xiaomi", note: "Redmi & Xiaomi devices", image: brandXiaomi },
+    { name: "HP", note: "Laptops & computers", image: brandHp },
+    { name: "ASUS", note: "Laptops & accessories", image: brandAsus },
+    { name: "Dell", note: "XPS & business laptops", image: pDellXps },
+    { name: "Lenovo", note: "ThinkPad & more", image: pLenovoThinkpad },
+    { name: "JBL", note: "Speakers & headphones", image: brandJbl },
+  ];
+
+  return (
+    <section className="border-y border-neutral-200 bg-[#f7f7f5] py-20 md:py-28">
+      <div className="mx-auto max-w-[1440px] px-6 md:px-12 lg:px-20">
+        <div className="mb-12 flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
+          <div>
+            <p className="text-[10px] font-bold uppercase tracking-[0.25em] text-neutral-400">
+              SHOP YOUR FAVOURITES
+            </p>
+            <h2 className="mt-4 font-display text-4xl font-bold tracking-[-0.05em] sm:text-6xl">
+              Shop by brand.
+            </h2>
+          </div>
+          <p className="max-w-sm text-sm leading-7 text-neutral-500">
+            Explore popular technology brands. Find something you love and
+            chat with us on WhatsApp for availability.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+          {brands.map((brand, i) => (
+            <a
+              key={brand.name}
+              href={wa(brand.name)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group overflow-hidden border border-neutral-200 bg-white transition duration-300 hover:-translate-y-1 hover:border-black hover:shadow-xl"
+            >
+              <div className="relative aspect-[4/3] overflow-hidden bg-neutral-100">
+                <img
+                  src={brand.image}
+                  alt={`${brand.name} products`}
+                  loading="lazy"
+                  className="h-full w-full object-contain p-4 transition duration-500 group-hover:scale-105"
+                />
+                <span className="absolute left-3 top-3 text-[9px] font-bold tracking-widest text-neutral-400">
+                  0{i + 1}
+                </span>
+              </div>
+              <div className="flex items-center justify-between gap-2 p-4">
+                <div className="min-w-0">
+                  <h3 className="text-sm font-bold">{brand.name}</h3>
+                  <p className="mt-1 truncate text-[10px] text-neutral-500">
+                    {brand.note}
+                  </p>
+                </div>
+                <ArrowRight className="h-4 w-4 shrink-0 transition-transform group-hover:translate-x-1" />
+              </div>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function FeaturedProducts() {
   const [search, setSearch] = useState("");
   const [activeCategory, setActiveCategory] = useState("All");
